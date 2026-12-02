@@ -51,3 +51,12 @@ footer{font-size:12px}
 .blob-top{display:none}
 .project-grid{grid-template-columns:1fr}
 }
+/* Projet data engineering + certification */
+.project-image.violet{background:linear-gradient(135deg,#5146c7,#e78bb7)}
+.certif{margin-top:13px;display:flex;align-items:center;gap:16px;padding:16px 20px;border-left:4px solid #ffb347;background:#fffaf2;border-radius:8px}
+.certif-icon{width:42px;height:42px;flex:none;border-radius:12px;background:#ffefd6;color:#d9821e;display:flex;align-items:center;justify-content:center}
+.certif>div{flex:1}
+.certif b{font-size:15px}
+.certif>div span{display:block;font-size:13.5px;color:#68728d;margin-top:5px}
+.certif a{display:inline-flex;align-items:center;gap:5px;color:#5146c7;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:560px){.certif{flex-wrap:wrap}.certif a{margin-left:58px}}

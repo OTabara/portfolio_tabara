@@ -5,7 +5,7 @@ import {
   Code2, Database, BrainCircuit, Cloud, ExternalLink,
   Menu, X, Sparkles, BriefcaseBusiness, ChevronUp,
   BarChart3, GitBranch, HardDrive, Monitor, TerminalSquare,
-  CalendarDays, Megaphone, Users, Store
+  CalendarDays, Megaphone, Users, Store, Award
 } from 'lucide-react';
 import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
 import './styles.css';
@@ -16,7 +16,7 @@ const navItems = [
 ];
 
 const skills = [
-  { title: 'Data & BI', icon: Database, tone: 'purple', items: ['SQL', 'Power BI', 'Talend', 'PostgreSQL', 'Oracle', 'Bases de données'] },
+  { title: 'Data & BI', icon: Database, tone: 'purple', items: ['SQL', 'Power BI', 'dbt', 'Talend', 'PostgreSQL', 'Oracle', 'Hadoop / Spark (en cours)'] },
   { title: 'IA & Data', icon: BrainCircuit, tone: 'mint', items: ['Python', 'Analyse de données', 'APIs', 'Traitement de données', 'FastAPI', 'Projets orientés IA'] },
   { title: 'Développement', icon: Code2, tone: 'pink', items: ['Java / Spring Boot', 'Python', 'React.js', 'TypeScript', 'C++', 'Git / GitHub'] },
   { title: 'DevOps & environnements', icon: Cloud, tone: 'yellow', items: ['Git / GitHub', 'Linux', 'APIs & services', 'Environnements de développement', 'Travail en équipe', 'Découverte des pratiques DevOps'] },
@@ -24,9 +24,14 @@ const skills = [
 
 const projects = [
   {
-    title: 'Tableaux de bord Power BI', type: 'Data & BI', tone: 'blue', icon: '▥',
-    text: 'Création de tableaux de bord interactifs pour transformer des données en indicateurs lisibles et faciliter leur analyse.',
-    tags: ['Power BI', 'DAX', 'SQL']
+    title: 'Remboursements de l’Assurance Maladie (2015–2025)', type: 'Data engineering', tone: 'violet', icon: '≋',
+    text: 'Analyse de 10 ans de données de remboursement : actes, reste à charge, dépenses, remboursements et pharmacie. Les gros volumes ont été maîtrisés en convertissant les données au format Parquet et en ne gardant que les colonnes utiles.',
+    tags: ['dbt', 'SQL', 'Parquet']
+  },
+  {
+    title: 'Tableaux de bord Power BI — BricoPlus', type: 'Data & BI', tone: 'blue', icon: '▥',
+    text: 'Projet de Master 1 réalisé en équipe de 5. J’ai pris en charge la partie Power BI : des tableaux de bord interactifs pour transformer les données en indicateurs lisibles.',
+    tags: ['Power BI', 'DAX', 'SQL', 'Projet en équipe']
   },
   {
     title: 'Gestion de base de données', type: 'Bases de données', tone: 'cyan', icon: '◉',
@@ -130,7 +135,7 @@ function App() {
             <h2>Étudiante en Master 2 MIAGE <span>|</span> Data • IA • Développement</h2>
             <p>
               Curieuse et polyvalente, je m’intéresse aux différentes facettes de l’informatique.
-              Je recherche un stage de fin d’études d’une durée minimale de 5 mois à partir de mi-mars,
+              Je recherche un stage de fin d’études de 6 mois à partir du 22 mars 2027,
               afin de mettre mes compétences en pratique, découvrir de nouvelles technologies et contribuer à des projets concrets.
             </p>
             <div className="actions">
@@ -175,8 +180,8 @@ function App() {
 
         <section className="quick section">
           <Info icon={GraduationCap} title="Master 2 MIAGE" sub="Université Toulouse Capitole" badge="En cours" />
-          <Info icon={MapPin} title="Mobile" sub="Toulouse et autres régions" badge="Mobilité possible" />
-          <Info icon={Target} title="Stage de fin d’études" sub="À partir de mi-mars • 5 mois minimum" badge="Data • IA • Développement" />
+          <Info icon={MapPin} title="Mobile" sub="Toulouse, Montpellier, Bordeaux, Lyon, Île-de-France" badge="Mobilité possible" />
+          <Info icon={Target} title="Stage de fin d’études" sub="À partir du 22 mars 2027 • 6 mois" badge="Data • IA • Développement" />
           <Info icon={Heart} title="Ce qui me motive" sub="Apprendre, créer, résoudre" badge="Curiosité • Équipe" />
         </section>
 
@@ -263,7 +268,7 @@ function App() {
 
                 <div>
                   <div className="role-top">
-                    <h4>Chargée de communication</h4>
+                    <h4>Responsable adjointe du pôle Communication</h4>
                     <span>2026 – aujourd’hui</span>
                   </div>
 
@@ -299,9 +304,9 @@ function App() {
         <section id="experiences" className="experience section">
           <SectionTitle icon="◒" title="Expériences" />
           <div className="timeline">
-            <Timeline icon={Code2} tech title="INRAE — Stage / projet" date="2025" text="Développement d’une application mobile autour de la donnée agricole et intégration avec un service Python/FastAPI." />
+            <Timeline icon={Code2} tech title="INRAE — Stagiaire développeuse mobile" date="2025" text="Développement d’une application mobile autour de la donnée agricole et intégration avec un service Python/FastAPI." />
             <Timeline icon={Store} title="Temakinho — Responsable salle" date="2024" text="Organisation du service, accompagnement de l’équipe, relation client et adaptation dans un environnement dynamique." />
-            <Timeline icon={Store} title="KFC — Équipière polyvalente" date="2023–2025" text="Travail en équipe, relation client, polyvalence et adaptation dans un environnement rythmé." />
+            <Timeline icon={Store} title="KFC — Équipière polyvalente" date="2023 – aujourd’hui" text="Travail en équipe, relation client, polyvalence et adaptation dans un environnement rythmé." />
           </div>
         </section>
 
@@ -312,10 +317,15 @@ function App() {
             <div><b>Licence MIASHS</b><span>Université Toulouse II — Jean Jaurès</span></div>
             <div><b>Licence AES</b><span>Université Lumière Lyon 2</span></div>
           </div>
+          <div className="certif">
+            <span className="certif-icon"><Award size={22} /></span>
+            <div><b>AWS Academy Graduate — Data Engineering</b><span>Badge de formation AWS · 40 h · novembre 2026</span></div>
+            <a href="https://www.credly.com/go/ad2NMAK0" target="_blank" rel="noreferrer"><ExternalLink size={14} /> Voir le badge</a>
+          </div>
         </section>
 
         <section id="contact" className="contact section">
-          <div><h2>Une question ? Une opportunité ?</h2><p>Je recherche un stage de fin d’études de 5 mois minimum à partir de mi-mars et je suis mobile. N’hésitez pas à me contacter, je serai ravie d’échanger avec vous.</p><a className="contact-btn" href="mailto:doumoutabara@gmail.com"><Mail size={17} /> Me contacter</a></div>
+          <div><h2>Une question ? Une opportunité ?</h2><p>Je recherche un stage de fin d’études de 6 mois à partir du 22 mars 2027 et je suis mobile. N’hésitez pas à me contacter, je serai ravie d’échanger avec vous.</p><a className="contact-btn" href="mailto:doumoutabara@gmail.com"><Mail size={17} /> Me contacter</a></div>
           <div className="contact-links">
             <a href="mailto:doumoutabara@gmail.com"><Mail /> doumoutabara@gmail.com</a>
             <a href="https://www.linkedin.com/in/tabara/" target="_blank" rel="noreferrer"><ExternalLink /> LinkedIn</a>
