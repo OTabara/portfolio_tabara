@@ -5,7 +5,7 @@ import {
   Code2, Database, BrainCircuit, Cloud, ExternalLink,
   Menu, X, Sparkles, BriefcaseBusiness, ChevronUp,
   BarChart3, GitBranch, HardDrive, Monitor, TerminalSquare,
-  CalendarDays, Megaphone, Users, Store, Award
+  CalendarDays, Megaphone, Users, Store, Award, Languages, BookOpen
 } from 'lucide-react';
 import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
 import './styles.css';
@@ -16,7 +16,7 @@ const navItems = [
 ];
 
 const skills = [
-  { title: 'Data & BI', icon: Database, tone: 'purple', items: ['SQL', 'Power BI', 'dbt', 'Talend', 'PostgreSQL', 'Oracle', 'Hadoop / Spark (en cours)'] },
+  { title: 'Data & BI', icon: Database, tone: 'purple', items: ['SQL', 'Power BI', 'dbt', 'Talend', 'PostgreSQL', 'Oracle', 'Hadoop / Scala (en cours)'] },
   { title: 'IA & Data', icon: BrainCircuit, tone: 'mint', items: ['Python', 'Analyse de données', 'APIs', 'Traitement de données', 'FastAPI', 'Projets orientés IA'] },
   { title: 'Développement', icon: Code2, tone: 'pink', items: ['Java / Spring Boot', 'Python', 'React.js', 'TypeScript', 'C++', 'Git / GitHub'] },
   { title: 'DevOps & environnements', icon: Cloud, tone: 'yellow', items: ['Git / GitHub', 'Linux', 'APIs & services', 'Environnements de développement', 'Travail en équipe', 'Découverte des pratiques DevOps'] },
@@ -24,14 +24,20 @@ const skills = [
 
 const projects = [
   {
-    title: 'Remboursements de l’Assurance Maladie (2015–2025)', type: 'Data engineering', tone: 'violet', icon: '≋',
-    text: 'Analyse de 10 ans de données de remboursement : actes, reste à charge, dépenses, remboursements et pharmacie. Les gros volumes ont été maîtrisés en convertissant les données au format Parquet et en ne gardant que les colonnes utiles.',
-    tags: ['dbt', 'SQL', 'Parquet']
+    title: 'Remboursements de l’Assurance Maladie (2015–2025)', type: 'Data engineering & BI', tone: 'violet', icon: '≋',
+    text: 'Analyse de 10 ans de données DAMIR (actes, dépenses, remboursements, reste à charge). Modélisation en étoile avec dbt : une table de faits et quatre dimensions (prestation, période, bénéficiaire, acteur de santé). Gros volumes maîtrisés grâce au format Parquet. Restitution dans un rapport Power BI de 4 pages : bilan financier, démographie, acteurs de santé et soins.',
+    tags: ['dbt', 'SQL', 'Parquet', 'Power BI', 'DAX', 'Modèle en étoile']
   },
   {
     title: 'Tableaux de bord Power BI — BricoPlus', type: 'Data & BI', tone: 'blue', icon: '▥',
     text: 'Projet de Master 1 réalisé en équipe de 5. J’ai pris en charge la partie Power BI : des tableaux de bord interactifs pour transformer les données en indicateurs lisibles.',
     tags: ['Power BI', 'DAX', 'SQL', 'Projet en équipe']
+  },
+  {
+    title: 'Candidly — Suivi de candidatures', type: 'Projet personnel', tone: 'rose', icon: '◎',
+    text: 'Application de suivi de candidatures avec tableau Kanban, indicateurs (KPI) et matching des offres par IA. En ligne et utilisable.',
+    tags: ['React', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'IA'],
+    link: 'https://candidly-orcin.vercel.app/', linkLabel: 'Voir l’application'
   },
   {
     title: 'Gestion de base de données', type: 'Bases de données', tone: 'cyan', icon: '◉',
@@ -42,6 +48,11 @@ const projects = [
     title: 'Application Drosophila suzukii — INRAE', type: 'Application mobile', tone: 'green', icon: '✦',
     text: 'Application mobile permettant de sélectionner des parcelles et de communiquer avec un service Python/FastAPI autour de la prédiction du risque de Drosophila suzukii.',
     tags: ['React Native', 'Expo', 'Python', 'FastAPI']
+  },
+  {
+    title: 'Flexidrive — Location de véhicules', type: 'Application web', tone: 'orange', icon: '➜',
+    text: 'Projet PentaCode réalisé en équipe : application de location de véhicules avec conception UML (PlantUML), cagnotte, géolocalisation et facturation dynamique.',
+    tags: ['Java', 'Spring Boot', 'Thymeleaf', 'Agile', 'Projet en équipe']
   },
   {
     title: 'ERP / site AJEGT', type: 'Projet web', tone: 'beige', icon: '⌘',
@@ -133,6 +144,7 @@ function App() {
             <div className="script">Hello ! <Sparkles size={18} /></div>
             <h1>Oumou Tabara<br /><strong>DIALLO</strong></h1>
             <h2>Étudiante en Master 2 MIAGE <span>|</span> Data • IA • Développement</h2>
+            <div className="availability"><span className="dot" aria-hidden="true" /> Disponible le 22 mars 2027 · stage de 6 mois</div>
             <p>
               Curieuse et polyvalente, je m’intéresse aux différentes facettes de l’informatique.
               Je recherche un stage de fin d’études de 6 mois à partir du 22 mars 2027,
@@ -191,6 +203,11 @@ function App() {
             <p>Titulaire d’un parcours mêlant <b>AES</b> et <b>MIASHS</b>, j’ai développé une double compréhension des enjeux métiers et des aspects techniques de l’informatique.</p>
             <p>Aujourd’hui en <b>Master 2 MIAGE</b> à l’Université Toulouse Capitole, je développe mes compétences en développement, données et technologies émergentes.</p>
             <p>Je recherche un stage en informatique dans lequel je pourrai apprendre, prendre des responsabilités et participer à la réalisation de solutions concrètes.</p>
+            <div className="langs">
+              <span className="langs-title"><Languages size={16} /> Langues</span>
+              <span><b>Français</b> · courant</span>
+              <span><b>Anglais</b> · professionnel</span>
+            </div>
             <div className="handnote">→ La curiosité est mon moteur<br />et chaque projet est une occasion d’apprendre ! ♡</div>
           </div>
           <div id="competences">
@@ -213,6 +230,14 @@ function App() {
                 <span>{name}</span>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="now section">
+          <span className="now-icon"><BookOpen size={20} /></span>
+          <div>
+            <b>En ce moment</b>
+            <span>J’apprends Hadoop et Scala dans l’UE Big Data de mon Master 2 MIAGE.</span>
           </div>
         </section>
 
@@ -296,7 +321,7 @@ function App() {
                 <span>{p.type}</span><div className="fake-visual">{p.icon}</div>
                 <div className="project-number">0{i + 1}</div>
               </div>
-              <div className="project-body"><h3>{p.title}</h3><p>{p.text}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>{p.link && <a className="project-link" href={p.link} target="_blank" rel="noreferrer"><ExternalLink size={14} /> Voir sur GitHub</a>}</div>
+              <div className="project-body"><h3>{p.title}</h3><p>{p.text}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>{p.link && <a className="project-link" href={p.link} target="_blank" rel="noreferrer"><ExternalLink size={14} /> {p.linkLabel || 'Voir sur GitHub'}</a>}</div>
             </article>)}
           </div>
         </section>
