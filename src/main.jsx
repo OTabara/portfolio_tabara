@@ -5,8 +5,9 @@ import {
   Code2, Database, BrainCircuit, Cloud, ExternalLink,
   Menu, X, Sparkles, BriefcaseBusiness, ChevronUp,
   BarChart3, GitBranch, HardDrive, Monitor, TerminalSquare,
-  CalendarDays, Megaphone, Users
+  CalendarDays, Megaphone, Users, Store
 } from 'lucide-react';
+import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
 import './styles.css';
 
 const navItems = [
@@ -15,18 +16,13 @@ const navItems = [
 ];
 
 const skills = [
-  { title: 'Développement', icon: Code2, tone: 'pink', items: ['Java / Spring Boot', 'Python', 'React.js', 'TypeScript', 'C++', 'Git / GitHub'] },
   { title: 'Data & BI', icon: Database, tone: 'purple', items: ['SQL', 'Power BI', 'Talend', 'PostgreSQL', 'Oracle', 'Bases de données'] },
   { title: 'IA & Data', icon: BrainCircuit, tone: 'mint', items: ['Python', 'Analyse de données', 'APIs', 'Traitement de données', 'FastAPI', 'Projets orientés IA'] },
+  { title: 'Développement', icon: Code2, tone: 'pink', items: ['Java / Spring Boot', 'Python', 'React.js', 'TypeScript', 'C++', 'Git / GitHub'] },
   { title: 'DevOps & environnements', icon: Cloud, tone: 'yellow', items: ['Git / GitHub', 'Linux', 'APIs & services', 'Environnements de développement', 'Travail en équipe', 'Découverte des pratiques DevOps'] },
 ];
 
 const projects = [
-  {
-    title: 'Application Drosophila suzukii — INRAE', type: 'Application mobile', tone: 'green', icon: '✦',
-    text: 'Application mobile permettant de sélectionner des parcelles et de communiquer avec un service Python/FastAPI autour de la prédiction du risque de Drosophila suzukii.',
-    tags: ['React Native', 'Expo', 'Python', 'FastAPI']
-  },
   {
     title: 'Tableaux de bord Power BI', type: 'Data & BI', tone: 'blue', icon: '▥',
     text: 'Création de tableaux de bord interactifs pour transformer des données en indicateurs lisibles et faciliter leur analyse.',
@@ -36,6 +32,11 @@ const projects = [
     title: 'Gestion de base de données', type: 'Bases de données', tone: 'cyan', icon: '◉',
     text: 'Conception et requêtage de bases de données pour stocker, manipuler et analyser des données dans différents contextes de projet.',
     tags: ['SQL', 'PostgreSQL', 'Oracle']
+  },
+  {
+    title: 'Application Drosophila suzukii — INRAE', type: 'Application mobile', tone: 'green', icon: '✦',
+    text: 'Application mobile permettant de sélectionner des parcelles et de communiquer avec un service Python/FastAPI autour de la prédiction du risque de Drosophila suzukii.',
+    tags: ['React Native', 'Expo', 'Python', 'FastAPI']
   },
   {
     title: 'ERP / site AJEGT', type: 'Projet web', tone: 'beige', icon: '⌘',
@@ -126,7 +127,7 @@ function App() {
           <div className="hero-copy">
             <div className="script">Hello ! <Sparkles size={18} /></div>
             <h1>Oumou Tabara<br /><strong>DIALLO</strong></h1>
-            <h2>Étudiante en Master 2 MIAGE <span>|</span> Développement • Data • IA • DevOps</h2>
+            <h2>Étudiante en Master 2 MIAGE <span>|</span> Data • IA • Développement</h2>
             <p>
               Curieuse et polyvalente, je m’intéresse aux différentes facettes de l’informatique.
               Je recherche un stage de fin d’études d’une durée minimale de 5 mois à partir de mi-mars,
@@ -136,8 +137,8 @@ function App() {
               <button className="primary" onClick={() => go('projets')}>Voir mes projets <ArrowRight size={17} /></button>
               <a className="secondary" href="/cv.pdf" download><Download size={17} /> Mon CV</a>
               <a className="secondary" href="mailto:doumoutabara@gmail.com"><Mail size={17} /> Me contacter</a>
-              <a className="secondary social-link" href="https://www.linkedin.com/in/tabara/" target="_blank" rel="noreferrer"><ExternalLink size={17} /> LinkedIn</a>
-              <a className="secondary social-link" href="https://github.com/OTabara" target="_blank" rel="noreferrer"><ExternalLink size={17} /> GitHub</a>
+              <a className="icon-btn" href="https://www.linkedin.com/in/tabara/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><FaLinkedinIn size={18} /></a>
+              <a className="icon-btn" href="https://github.com/OTabara" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><FaGithub size={19} /></a>
             </div>
           </div>
 
@@ -175,7 +176,7 @@ function App() {
         <section className="quick section">
           <Info icon={GraduationCap} title="Master 2 MIAGE" sub="Université Toulouse Capitole" badge="En cours" />
           <Info icon={MapPin} title="Mobile" sub="Toulouse et autres régions" badge="Mobilité possible" />
-          <Info icon={Target} title="Stage de fin d’études" sub="À partir de mi-mars • 5 mois minimum" badge="Développement • IA • Data • DevOps" />
+          <Info icon={Target} title="Stage de fin d’études" sub="À partir de mi-mars • 5 mois minimum" badge="Data • IA • Développement" />
           <Info icon={Heart} title="Ce qui me motive" sub="Apprendre, créer, résoudre" badge="Curiosité • Équipe" />
         </section>
 
@@ -298,9 +299,9 @@ function App() {
         <section id="experiences" className="experience section">
           <SectionTitle icon="◒" title="Expériences" />
           <div className="timeline">
-            <Timeline icon={BriefcaseBusiness} title="INRAE — Stage / projet" date="2025" text="Développement d’une application mobile autour de la donnée agricole et intégration avec un service Python/FastAPI." />
-            <Timeline title="Temakinho — Responsable salle" date="2024" text="Organisation du service, accompagnement de l’équipe, relation client et adaptation dans un environnement dynamique." />
-            <Timeline title="KFC — Équipière polyvalente" date="2023–2025" text="Travail en équipe, relation client, polyvalence et adaptation dans un environnement rythmé." />
+            <Timeline icon={Code2} tech title="INRAE — Stage / projet" date="2025" text="Développement d’une application mobile autour de la donnée agricole et intégration avec un service Python/FastAPI." />
+            <Timeline icon={Store} title="Temakinho — Responsable salle" date="2024" text="Organisation du service, accompagnement de l’équipe, relation client et adaptation dans un environnement dynamique." />
+            <Timeline icon={Store} title="KFC — Équipière polyvalente" date="2023–2025" text="Travail en équipe, relation client, polyvalence et adaptation dans un environnement rythmé." />
           </div>
         </section>
 
@@ -323,14 +324,14 @@ function App() {
         </section>
       </main>
 
-      <footer><span>Oumou Tabara DIALLO</span><span>Développement ✦ Data ✦ IA ✦ DevOps</span><button onClick={() => scrollToId('accueil')}><ChevronUp size={16} /></button></footer>
+      <footer><span>Oumou Tabara DIALLO</span><span>Data ✦ IA ✦ Développement</span><button onClick={() => scrollToId('accueil')}><ChevronUp size={16} /></button></footer>
       {showTop && <button className="floating-top" onClick={() => scrollToId('accueil')} aria-label="Retour en haut"><ChevronUp size={18} /></button>}
     </div>
   );
 }
 
 function Info({ icon: Icon, title, sub, badge }) { return <div className="info"><Icon /><div><b>{title}</b><span>{sub}</span><em>{badge}</em></div></div>; }
-function Timeline({ icon: Icon = BriefcaseBusiness, title, date, text }) { return <div className="timeline-item"><div className="timeline-icon"><Icon size={17} /></div><div><div className="timeline-top"><b>{title}</b><em>{date}</em></div><span>{text}</span></div></div>; }
+function Timeline({ icon: Icon = BriefcaseBusiness, tech = false, title, date, text }) { return <div className="timeline-item"><div className={`timeline-icon${tech ? ' tech' : ''}`}><Icon size={17} /></div><div><div className="timeline-top"><b>{title}</b><em>{date}</em></div><span>{text}</span></div></div>; }
 function SectionTitle({ icon, title }) { return <div className="section-title"><span>{icon}</span><h2>{title}</h2></div>; }
 
 createRoot(document.getElementById('root')).render(<App />);
