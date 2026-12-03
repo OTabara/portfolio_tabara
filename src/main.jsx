@@ -16,7 +16,7 @@ const navItems = [
 ];
 
 const skills = [
-  { title: 'Data & BI', icon: Database, tone: 'purple', items: ['SQL', 'Power BI', 'dbt', 'Talend', 'PostgreSQL', 'Oracle', 'Hadoop / Scala (en cours)'] },
+  { title: 'Data & BI', icon: Database, tone: 'purple', items: ['SQL', 'Power BI', 'DuckDB', 'Talend', 'PostgreSQL', 'Oracle', 'Hadoop / Scala (en cours)'] },
   { title: 'IA & Data', icon: BrainCircuit, tone: 'mint', items: ['Python', 'Analyse de données', 'APIs', 'Traitement de données', 'FastAPI', 'Projets orientés IA'] },
   { title: 'Développement', icon: Code2, tone: 'pink', items: ['Java / Spring Boot', 'Python', 'React.js', 'TypeScript', 'C++', 'Git / GitHub'] },
   { title: 'DevOps & environnements', icon: Cloud, tone: 'yellow', items: ['Git / GitHub', 'Linux', 'APIs & services', 'Environnements de développement', 'Travail en équipe', 'Découverte des pratiques DevOps'] },
@@ -25,8 +25,8 @@ const skills = [
 const projects = [
   {
     title: 'Remboursements de l’Assurance Maladie (2015–2025)', type: 'Data engineering & BI', tone: 'violet', icon: '≋',
-    text: 'Analyse de 10 ans de données DAMIR (actes, dépenses, remboursements, reste à charge). Modélisation en étoile avec dbt : une table de faits et quatre dimensions (prestation, période, bénéficiaire, acteur de santé). Gros volumes maîtrisés grâce au format Parquet. Restitution dans un rapport Power BI de 4 pages : bilan financier, démographie, acteurs de santé et soins.',
-    tags: ['dbt', 'SQL', 'Parquet', 'Power BI', 'DAX', 'Modèle en étoile']
+    text: 'Analyse de 10 ans de données DAMIR (actes, dépenses, remboursements, reste à charge). Modélisation en étoile avec DuckDB (via DBeaver) : une table de faits et quatre dimensions (prestation, période, bénéficiaire, acteur de santé). Gros volumes maîtrisés grâce au format Parquet. Restitution dans un rapport Power BI de 4 pages : bilan financier, démographie, acteurs de santé et soins.',
+    tags: ['DuckDB', 'SQL', 'Parquet', 'Power BI', 'DAX', 'Modèle en étoile']
   },
   {
     title: 'Tableaux de bord Power BI — BricoPlus', type: 'Data & BI', tone: 'blue', icon: '▥',
